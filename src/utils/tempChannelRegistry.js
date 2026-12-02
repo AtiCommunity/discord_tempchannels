@@ -1,58 +1,58 @@
-const fs = require('node:fs');
-const path = require('node:path');
+const fs = require('node:fs')
+const path = require('node:path')
 
-const DEFAULT_FILE = path.join(__dirname, '..', '..', 'data', 'temp-channels.json');
+const DEFAULT_FILE = path.join(__dirname, '..', '..', 'data', 'temp-channels.json')
 
 /** Persistent registry of bot-created channels: channel id -> owner id. */
 class TempChannelRegistry {
-  constructor(file = DEFAULT_FILE) {
-    this.file = file;
-    this.map = new Map();
-    this.load();
+  constructor (file = DEFAULT_FILE) {
+    this.file = file
+    this.map = new Map()
+    this.load()
   }
 
-  load() {
+  load () {
     try {
-      const data = JSON.parse(fs.readFileSync(this.file, 'utf8'));
-      this.map = new Map(Object.entries(data));
+      const data = JSON.parse(fs.readFileSync(this.file, 'utf8'))
+      this.map = new Map(Object.entries(data))
     } catch {
-      this.map = new Map();
+      this.map = new Map()
     }
   }
 
-  save() {
+  save () {
     try {
-      fs.mkdirSync(path.dirname(this.file), { recursive: true });
-      fs.writeFileSync(this.file, JSON.stringify(Object.fromEntries(this.map)));
+      fs.mkdirSync(path.dirname(this.file), { recursive: true })
+      fs.writeFileSync(this.file, JSON.stringify(Object.fromEntries(this.map)))
     } catch (error) {
-      console.error('Unable to persist temp channel registry.', error);
+      console.error('Unable to persist temp channel registry.', error)
     }
   }
 
-  add(channelId, ownerId) {
-    this.map.set(channelId, ownerId);
-    this.save();
+  add (channelId, ownerId) {
+    this.map.set(channelId, ownerId)
+    this.save()
   }
 
-  setOwner(channelId, ownerId) {
-    if (this.map.has(channelId)) this.add(channelId, ownerId);
+  setOwner (channelId, ownerId) {
+    if (this.map.has(channelId)) this.add(channelId, ownerId)
   }
 
-  remove(channelId) {
-    if (this.map.delete(channelId)) this.save();
+  remove (channelId) {
+    if (this.map.delete(channelId)) this.save()
   }
 
-  has(channelId) {
-    return this.map.has(channelId);
+  has (channelId) {
+    return this.map.has(channelId)
   }
 
-  getOwner(channelId) {
-    return this.map.get(channelId);
+  getOwner (channelId) {
+    return this.map.get(channelId)
   }
 
-  ids() {
-    return [...this.map.keys()];
+  ids () {
+    return [...this.map.keys()]
   }
 }
 
-module.exports = { TempChannelRegistry, registry: new TempChannelRegistry() };
+module.exports = { TempChannelRegistry, registry: new TempChannelRegistry() }
