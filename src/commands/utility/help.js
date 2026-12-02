@@ -1,7 +1,6 @@
 const {
     EmbedBuilder,
     MessageFlags,
-    PermissionFlagsBits,
     SlashCommandBuilder,
 } = require("discord.js");
 const {
