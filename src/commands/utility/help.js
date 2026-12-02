@@ -14,7 +14,7 @@ const {
 module.exports = {
     data: new SlashCommandBuilder()
         .setName("help")
-        .setDescription("Display all the commands of the applicaiton."),
+        .setDescription("Display all the commands of the application."),
     async execute(interaction) {
         const infoDevEmbed = new EmbedBuilder()
             .setColor(0xfdd835)
@@ -50,7 +50,7 @@ module.exports = {
             .addFields(
                 {
                     name: "/help",
-                    value: "Display all the commands of the applicaiton.",
+                    value: "Display all the commands of the application.",
                     inline: true,
                 },
                 {

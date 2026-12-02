@@ -1,0 +1,10 @@
+---
+# Configuration file for MegaLinter
+# See all available variables at https://megalinter.io/configuration/
+
+# Grype downloads its vulnerability database at runtime and currently fails to
+# load it ("UNIQUE constraint failed: operating_systems..."), which breaks CI
+# regardless of the repository content. Trivy already scans the dependencies
+# for vulnerabilities, so Grype is redundant here.
+DISABLE_LINTERS:
+  - REPOSITORY_GRYPE
