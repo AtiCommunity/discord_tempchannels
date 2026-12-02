@@ -21,7 +21,7 @@ const fakeClient = (channels) => ({
   },
 });
 
-test('supprime les salons enregistres vides et garde ceux occupes', async () => {
+test('deletes empty registered channels and keeps busy ones', async () => {
   const deleted = [];
   const mk = (id, size) => ({ id, members: { size }, delete: async () => deleted.push(id) });
   const r = reg();
@@ -32,17 +32,17 @@ test('supprime les salons enregistres vides et garde ceux occupes', async () => 
   assert.strictEqual(r.has('busy'), true);
 });
 
-test('retire du registre un salon qui n\'existe plus', async () => {
+test('removes from the registry a channel that no longer exists', async () => {
   const r = reg();
   r.add('gone', 'u');
   await sweepTempChannels(fakeClient({}), r);
   assert.strictEqual(r.has('gone'), false);
 });
 
-test('une erreur inattendue garde l\'entree et ne fait pas planter le nettoyage', async () => {
+test('an unexpected error keeps the entry and does not crash the sweep', async () => {
   const r = reg();
   r.add('x', 'u');
-  const client = { channels: { fetch: async () => { throw new Error('reseau'); } } };
+  const client = { channels: { fetch: async () => { throw new Error('network'); } } };
   await sweepTempChannels(client, r);
   assert.strictEqual(r.has('x'), true);
 });

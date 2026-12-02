@@ -8,26 +8,26 @@ const isTemp = (id) => temps.has(id);
 const plan = (oldId, newId) =>
   planVoiceUpdate({ oldChannelId: oldId, newChannelId: newId, isLobby: lobby, isTemp });
 
-test('ignore un changement d\'etat sans changement de salon (mute/deafen) dans le lobby', () => {
+test('ignores a state change without a channel change (mute/deafen) in the lobby', () => {
   assert.deepStrictEqual(plan('LOBBY', 'LOBBY'), { create: false, cleanupChannelId: null });
 });
 
-test('ignore un changement d\'etat sans changement de salon dans un salon temporaire', () => {
+test('ignores a state change without a channel change in a temp channel', () => {
   assert.deepStrictEqual(plan('T1', 'T1'), { create: false, cleanupChannelId: null });
 });
 
-test('cree un salon quand on rejoint le lobby', () => {
+test('creates a channel when joining the lobby', () => {
   assert.deepStrictEqual(plan(null, 'LOBBY'), { create: true, cleanupChannelId: null });
 });
 
-test('nettoie le salon temporaire quitte', () => {
+test('cleans up the temp channel that was left', () => {
   assert.deepStrictEqual(plan('T1', null), { create: false, cleanupChannelId: 'T1' });
 });
 
-test('quitter un salon temporaire pour le lobby cree et nettoie', () => {
+test('moving from a temp channel to the lobby creates and cleans up', () => {
   assert.deepStrictEqual(plan('T1', 'LOBBY'), { create: true, cleanupChannelId: 'T1' });
 });
 
-test('ne nettoie jamais un salon non enregistre meme si le nom correspond', () => {
+test('never cleans up an unregistered channel even if the name matches', () => {
   assert.deepStrictEqual(plan('OTHER', null), { create: false, cleanupChannelId: null });
 });

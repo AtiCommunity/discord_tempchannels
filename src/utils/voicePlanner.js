@@ -1,6 +1,6 @@
 /**
- * Decide ce qu'il faut faire pour un changement d'etat vocal.
- * Fonction pure : ne depend ni de discord.js ni du reseau.
+ * Decides what to do for a voice state change.
+ * Pure function: depends on neither discord.js nor the network.
  */
 function planVoiceUpdate({ oldChannelId, newChannelId, isLobby, isTemp }) {
   if (oldChannelId === newChannelId) {

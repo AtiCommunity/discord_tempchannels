@@ -38,14 +38,14 @@ const member = (id, name, inVoice = true, failMove = false) => ({
   voice: { channelId: inVoice ? 'lobby' : null, setChannel: async () => { if (failMove) throw new Error('not connected'); } },
 });
 
-test('mute dans le lobby ne cree aucun salon', async () => {
+test('muting in the lobby creates no channel', async () => {
   const { guild, lobby, log } = world();
   const m = member('u1', 'Ann');
   await handleVoiceStateUpdate({ channel: lobby, channelId: 'lobby', guild, member: m }, { channel: lobby, channelId: 'lobby', guild, member: m }, reg(), cfg);
   assert.deepStrictEqual(log.created, []);
 });
 
-test('rejoindre le lobby cree et enregistre un salon', async () => {
+test('joining the lobby creates and registers a channel', async () => {
   const { guild, lobby, log } = world();
   const r = reg();
   const m = member('u1', 'Ann');
@@ -54,7 +54,7 @@ test('rejoindre le lobby cree et enregistre un salon', async () => {
   assert.strictEqual(r.getOwner('new0'), 'u1');
 });
 
-test('echec du deplacement : le salon cree est supprime (pas d\'orphelin)', async () => {
+test('move failure: the created channel is deleted (no orphan)', async () => {
   const { guild, lobby, log } = world();
   const r = reg();
   const m = member('u1', 'Ann', true, true);
@@ -63,7 +63,7 @@ test('echec du deplacement : le salon cree est supprime (pas d\'orphelin)', asyn
   assert.strictEqual(r.has('new0'), false);
 });
 
-test('un salon non enregistre portant le nom du membre n\'est jamais supprime', async () => {
+test('an unregistered channel named like the member is never deleted', async () => {
   const { guild, log } = world();
   const stranger = { id: 'x', name: 'general', members: new Collection(), delete: async () => log.deleted.push('x') };
   const m = member('u1', 'general');
@@ -71,7 +71,7 @@ test('un salon non enregistre portant le nom du membre n\'est jamais supprime', 
   assert.deepStrictEqual(log.deleted, []);
 });
 
-test('le proprietaire part, un autre reste : propriete transferee et salon renomme', async () => {
+test('owner leaves, another stays: ownership transferred and channel renamed', async () => {
   const { guild, log } = world();
   const r = reg();
   r.add('t1', 'u1');
@@ -83,7 +83,7 @@ test('le proprietaire part, un autre reste : propriete transferee et salon renom
   assert.strictEqual(r.getOwner('t1'), 'u2');
 });
 
-test('le dernier membre part : salon supprime et retire du registre', async () => {
+test('last member leaves: channel deleted and removed from the registry', async () => {
   const { guild, log } = world();
   const r = reg();
   r.add('t1', 'u1');

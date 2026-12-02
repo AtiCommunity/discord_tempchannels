@@ -1,6 +1,6 @@
 const UNKNOWN_CHANNEL = 10003;
 
-/** Supprime les salons enregistres vides (ou deja disparus) ; a lancer au demarrage. */
+/** Deletes registered channels that are empty (or already gone); run at startup. */
 async function sweepTempChannels(client, registry) {
   for (const id of registry.ids()) {
     try {

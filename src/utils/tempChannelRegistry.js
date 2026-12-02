@@ -1,9 +1,9 @@
 const fs = require('node:fs');
 const path = require('node:path');
 
-const DEFAULT_FILE = path.join(__dirname, '..', '..', 'data', 'tempchannels.json');
+const DEFAULT_FILE = path.join(__dirname, '..', '..', 'data', 'temp-channels.json');
 
-/** Registre persistant des salons crees par le bot : id du salon -> id du proprietaire. */
+/** Persistent registry of bot-created channels: channel id -> owner id. */
 class TempChannelRegistry {
   constructor(file = DEFAULT_FILE) {
     this.file = file;
