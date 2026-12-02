@@ -1,4 +1,6 @@
 const { ActivityType, Events } = require("discord.js");
+const { registry } = require("../../utils/tempChannelRegistry");
+const { sweepTempChannels } = require("../../utils/sweep");
 
 module.exports = {
     name: Events.ClientReady,
@@ -8,5 +10,6 @@ module.exports = {
             type: ActivityType.Watching,
         });
         console.log(`Logged in as ${client.user.tag}!`);
+        await sweepTempChannels(client, registry);
     },
 };
