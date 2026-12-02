@@ -1,0 +1,23 @@
+services:
+  tempchannels:
+    build: .
+    image: tempchannels:latest
+    container_name: tempchannels
+    restart: unless-stopped
+    env_file: .env
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    healthcheck:
+      test: ["CMD-SHELL", "pgrep -x node > /dev/null || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    volumes:
+      # kics-scan ignore-line
+      - tempchannels-data:/app/data
+
+volumes:
+  tempchannels-data:
