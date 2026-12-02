@@ -1,0 +1,12 @@
+services:
+  tempchannels:
+    build: .
+    image: tempchannels:latest
+    container_name: tempchannels
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - tempchannels-data:/app/data
+
+volumes:
+  tempchannels-data:
