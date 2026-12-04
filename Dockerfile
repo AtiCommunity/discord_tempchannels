@@ -15,6 +15,6 @@ USER node
 
 # The bot has no HTTP endpoint: check that the node process is alive
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
-    CMD pgrep -x node > /dev/null || exit 1
+    CMD ["sh", "-c", "pgrep -x node > /dev/null || exit 1"]
 
 CMD ["node", "src/main.js"]

@@ -11,6 +11,8 @@ DISABLE_LINTERS:
   - REPOSITORY_GRYPE
   - JAVASCRIPT_STANDARD
   - COPYPASTE_JSCPD
+  # Le texte du dépôt est en français : cspell (anglais) n'y trouve que du bruit.
+  - SPELL_CSPELL
 
 # zizmor lit les dépôts cités par `uses:` avec le jeton de la CI.
 ACTION_ZIZMOR_UNSECURED_ENV_VARIABLES:
