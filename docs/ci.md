@@ -18,7 +18,9 @@ En local : `npm run lint`, `npm test`.
 La version se déduit des commits (Conventional Commits) : `fix:` donne un correctif, `feat:` une version mineure, `feat!:` ou un pied `BREAKING CHANGE:` une version majeure. Les types `test`, `chore`, `ci` et `style` n'apparaissent pas dans les notes. 
 ### Première release : 1.0.0
 
-Aucune étiquette n'existe encore : le manifeste part de `0.0.0` et `release-please-config.json` contient `"release-as": "1.0.0"`, pour que la première Pull Request « release » propose exactement 1.0.0. **Après la fusion de cette Pull Request (et la création de `v1.0.0`), retirer `release-as` de la configuration** (Pull Request `chore(release): …`) : tant qu'il y reste, release-please proposerait 1.0.0 à chaque fois au lieu d'incrémenter. Ensuite, la version suit les commits depuis `v1.0.0` : `fix:` donne 1.0.x, `feat:` 1.x.0, `feat!:` une version majeure.
+Aucune étiquette n'existe encore : le manifeste part de `0.0.0`. La Pull Request d'automatisation (#10) porte `Release-As: 1.0.0` en dernière ligne de sa description et du dernier de ses commits ; une fois fusionnée dans `main`, release-please lit ce pied dans le corps du commit et propose exactement 1.0.0. C'est ponctuel : **rien n'est écrit dans la configuration** (pas de `release-as`), donc rien à retirer et aucun risque de rester bloqué sur 1.0.0. Après la fusion de la Pull Request « release » (étiquette `v1.0.0`), la version suit les commits : `fix:` donne 1.0.x, `feat:` 1.x.0, `feat!:` une version majeure.
+
+Fusionner la Pull Request d'automatisation en « squash » en gardant la description comme message du commit, ou en fusion simple : dans les deux cas le pied arrive dans l'historique de `main`. Vérifier que la Pull Request « release » annonce bien 1.0.0 avant de la fusionner.
 
 Pour imposer une version : `Release-As: X.Y.Z` en dernière ligne de la description d'une Pull Request fusionnée en « squash ».
 
