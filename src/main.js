@@ -64,7 +64,7 @@ for (const commandFolder of commandFolders) {
             commands.push(command.data.toJSON());
         } else {
             console.log(
-                `[WARNING] The command at ${filePath} is missing a required "data" or "execute" property.`
+                `[WARNING] The command at ${commandFilePath} is missing a required "data" or "execute" property.`
             );
         }
     }
