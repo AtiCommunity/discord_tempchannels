@@ -56,7 +56,13 @@ module.exports = {
           name: '/setup',
           value: 'Establish mandatory categories and channels.',
           inline: true
-        }
+        },
+        { name: '/rename', value: 'Rename your temporary channel.', inline: true },
+        { name: '/limit', value: 'Set the user limit of your channel.', inline: true },
+        { name: '/lock', value: 'Prevent new members from joining your channel.', inline: true },
+        { name: '/unlock', value: 'Let members join your channel again.', inline: true },
+        { name: '/transfer', value: 'Give your channel to another member inside it.', inline: true },
+        { name: '/kick', value: 'Disconnect a member from your channel.', inline: true }
       )
 
     const helpEmbed = new EmbedBuilder()
