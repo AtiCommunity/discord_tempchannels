@@ -19,7 +19,7 @@ function setup ({ owner = 'owner', caller = 'owner', inChannel = true, temp = tr
   const calls = []
   const members = new Map([['owner', { id: 'owner', displayName: 'Owner', user: { bot: false }, voice: { disconnect: async () => calls.push('disconnect owner') } }],
     ['u2', { id: 'u2', displayName: 'Bob', user: { bot: false }, voice: { disconnect: async () => calls.push(['disconnect', 'u2']) } }],
-    ['bot', { id: 'bot', displayName: 'Bot', user: { bot: true }, voice: { disconnect: async () => {} } }]])
+    ['bot', { id: 'bot', displayName: 'Bot', user: { bot: true }, voice: { disconnect: async () => undefined } }]])
   const channel = {
     id: 'c1',
     guild: { id: 'g1' },
@@ -115,7 +115,7 @@ test('transfer hands ownership to a human member of the channel', async () => {
 })
 
 test('transfer refuses bots, outsiders and yourself', async () => {
-  for (const target of [(s) => s.channel.members.get('bot'), (s) => ({ id: 'zzz', user: { bot: false } }), (s) => s.channel.members.get('owner'), () => null]) {
+  for (const target of [(s) => s.channel.members.get('bot'), () => ({ id: 'zzz', user: { bot: false } }), (s) => s.channel.members.get('owner'), () => null]) {
     const s = setup()
     s.interaction.options.getMember = () => target(s)
     await transfer.run(s.interaction, s.registry)
