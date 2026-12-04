@@ -39,6 +39,22 @@ const permsMock = (log) => ({
   edit: async (id, p) => log.perms.push(['edit', id, p]),
   delete: async (id) => log.perms.push(['delete', id])
 })
+const ownerLeaves = (guild, r, channel, m) => handleVoiceStateUpdate(
+  { channel, channelId: channel.id, guild, member: m },
+  { channel: null, channelId: null, guild, member: m },
+  r,
+  cfg
+)
+const tempChannel = (members, extra) => ({ id: 't1', name: 'Ann', members: new Collection(members), delete: async () => {}, ...extra })
+
+async function handover (channelExtras) {
+  const { guild, log } = world()
+  const r = reg()
+  r.add('t1', 'u1')
+  const t1 = tempChannel([['u2', member('u2', 'Bob')]], channelExtras(log))
+  await ownerLeaves(guild, r, t1, member('u1', 'Ann'))
+  return { log, r }
+}
 const member = (id, name, inVoice = true, failMove = false) => ({
   id,
   displayName: name,
@@ -80,13 +96,7 @@ test('an unregistered channel named like the member is never deleted', async () 
 })
 
 test('owner leaves, another stays: ownership transferred and channel renamed', async () => {
-  const { guild, log } = world()
-  const r = reg()
-  r.add('t1', 'u1')
-  const other = member('u2', 'Bob')
-  const t1 = { id: 't1', name: 'Ann', members: new Collection([['u2', other]]), delete: async () => log.deleted.push('t1'), setName: async (n) => log.renamed.push(n), permissionOverwrites: permsMock(log) }
-  const m = member('u1', 'Ann')
-  await handleVoiceStateUpdate({ channel: t1, channelId: 't1', guild, member: m }, { channel: null, channelId: null, guild, member: m }, r, cfg)
+  const { log, r } = await handover((log) => ({ setName: async (n) => log.renamed.push(n), permissionOverwrites: permsMock(log) }))
   assert.deepStrictEqual(log.renamed, ['Bob'])
   assert.strictEqual(r.getOwner('t1'), 'u2')
 })
@@ -113,25 +123,13 @@ test('created channel grants the owner ManageChannels on that channel only', asy
 })
 
 test('ownership transfer removes old owner rights and grants the new owner', async () => {
-  const { guild, log } = world()
-  const r = reg()
-  r.add('t1', 'u1')
-  const other = member('u2', 'Bob')
-  const t1 = { id: 't1', name: 'Ann', members: new Collection([['u2', other]]), delete: async () => {}, setName: async () => {}, permissionOverwrites: permsMock(log) }
-  const m = member('u1', 'Ann')
-  await handleVoiceStateUpdate({ channel: t1, channelId: 't1', guild, member: m }, { channel: null, channelId: null, guild, member: m }, r, cfg)
+  const { log } = await handover((log) => ({ setName: async () => {}, permissionOverwrites: permsMock(log) }))
   assert.deepStrictEqual(log.perms.map(([op, id]) => [op, id]), [['delete', 'u1'], ['edit', 'u2']])
 })
 
 test('a permission failure during transfer does not block the rename', async () => {
-  const { guild, log } = world()
-  const r = reg()
-  r.add('t1', 'u1')
-  const other = member('u2', 'Bob')
-  const failing = { edit: async () => { throw new Error('Missing Permissions') }, delete: async () => { throw new Error('Missing Permissions') } }
-  const t1 = { id: 't1', name: 'Ann', members: new Collection([['u2', other]]), delete: async () => {}, setName: async (n) => log.renamed.push(n), permissionOverwrites: failing }
-  const m = member('u1', 'Ann')
-  await handleVoiceStateUpdate({ channel: t1, channelId: 't1', guild, member: m }, { channel: null, channelId: null, guild, member: m }, r, cfg)
+  const deny = async () => { throw new Error('Missing Permissions') }
+  const { log, r } = await handover((log) => ({ setName: async (n) => log.renamed.push(n), permissionOverwrites: { edit: deny, delete: deny } }))
   assert.deepStrictEqual(log.renamed, ['Bob'])
   assert.strictEqual(r.getOwner('t1'), 'u2')
 })
