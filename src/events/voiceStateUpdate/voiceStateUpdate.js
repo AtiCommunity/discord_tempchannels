@@ -2,6 +2,7 @@ const { ChannelType, Events } = require('discord.js')
 const config = require('../../../config.json')
 const { registry: defaultRegistry } = require('../../utils/tempChannelRegistry')
 const { planVoiceUpdate } = require('../../utils/voicePlanner')
+const { OWNER_OPTIONS, ownerPermissionOverwrite } = require('../../utils/ownerPermissions')
 
 async function createTempChannel (guild, member, registry, cfg) {
   const category = guild.channels.cache.find(
@@ -10,7 +11,8 @@ async function createTempChannel (guild, member, registry, cfg) {
   const created = await guild.channels.create({
     name: member.displayName,
     type: ChannelType.GuildVoice,
-    parent: category
+    parent: category,
+    permissionOverwrites: [ownerPermissionOverwrite(member.id)]
   })
   registry.add(created.id, member.id)
   try {
@@ -34,6 +36,9 @@ async function cleanupTempChannel (oldState, registry) {
   if (registry.getOwner(channel.id) === oldState.member.id) {
     const nextOwner = channel.members.first()
     registry.setOwner(channel.id, nextOwner.id)
+    // Hand the channel rights over: revoke the previous owner, grant the new one.
+    await channel.permissionOverwrites.delete(oldState.member.id).catch(console.error)
+    await channel.permissionOverwrites.edit(nextOwner.id, OWNER_OPTIONS).catch(console.error)
     await channel.setName(nextOwner.displayName).catch(console.error)
   }
 }
