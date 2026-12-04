@@ -45,7 +45,7 @@ const ownerLeaves = (guild, r, channel, m) => handleVoiceStateUpdate(
   r,
   cfg
 )
-const tempChannel = (members, extra) => ({ id: 't1', name: 'Ann', members: new Collection(members), delete: async () => {}, ...extra })
+const tempChannel = (members, extra) => ({ id: 't1', name: 'Ann', members: new Collection(members), delete: async () => undefined, ...extra })
 
 async function handover (channelExtras) {
   const { guild, log } = world()
@@ -96,7 +96,7 @@ test('an unregistered channel named like the member is never deleted', async () 
 })
 
 test('owner leaves, another stays: ownership transferred and channel renamed', async () => {
-  const { log, r } = await handover((log) => ({ setName: async (n) => log.renamed.push(n), permissionOverwrites: permsMock(log) }))
+  const { log, r } = await handover((l) => ({ setName: async (n) => l.renamed.push(n), permissionOverwrites: permsMock(l) }))
   assert.deepStrictEqual(log.renamed, ['Bob'])
   assert.strictEqual(r.getOwner('t1'), 'u2')
 })
@@ -123,13 +123,13 @@ test('created channel grants the owner ManageChannels on that channel only', asy
 })
 
 test('ownership transfer removes old owner rights and grants the new owner', async () => {
-  const { log } = await handover((log) => ({ setName: async () => {}, permissionOverwrites: permsMock(log) }))
+  const { log } = await handover((l) => ({ setName: async () => undefined, permissionOverwrites: permsMock(l) }))
   assert.deepStrictEqual(log.perms.map(([op, id]) => [op, id]), [['delete', 'u1'], ['edit', 'u2']])
 })
 
 test('a permission failure during transfer does not block the rename', async () => {
   const deny = async () => { throw new Error('Missing Permissions') }
-  const { log, r } = await handover((log) => ({ setName: async (n) => log.renamed.push(n), permissionOverwrites: { edit: deny, delete: deny } }))
+  const { log, r } = await handover((l) => ({ setName: async (n) => l.renamed.push(n), permissionOverwrites: { edit: deny, delete: deny } }))
   assert.deepStrictEqual(log.renamed, ['Bob'])
   assert.strictEqual(r.getOwner('t1'), 'u2')
 })
