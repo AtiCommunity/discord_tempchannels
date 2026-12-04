@@ -36,7 +36,8 @@ function world () {
 }
 const member = (id, name, inVoice = true, failMove = false) => ({
   id,
-  user: { displayName: name },
+  displayName: name,
+  user: { displayName: `global-${name}` },
   voice: { channelId: inVoice ? 'lobby' : null, setChannel: async () => { if (failMove) throw new Error('not connected') } }
 })
 
