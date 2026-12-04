@@ -8,7 +8,7 @@ async function createTempChannel (guild, member, registry, cfg) {
     (channel) => channel.name === cfg.Category && channel.type === ChannelType.GuildCategory
   )
   const created = await guild.channels.create({
-    name: member.user.displayName,
+    name: member.displayName,
     type: ChannelType.GuildVoice,
     parent: category
   })
@@ -34,7 +34,7 @@ async function cleanupTempChannel (oldState, registry) {
   if (registry.getOwner(channel.id) === oldState.member.id) {
     const nextOwner = channel.members.first()
     registry.setOwner(channel.id, nextOwner.id)
-    await channel.setName(nextOwner.user.displayName).catch(console.error)
+    await channel.setName(nextOwner.displayName).catch(console.error)
   }
 }
 
