@@ -29,3 +29,7 @@ Stop with `docker compose down` (add `-v` to also delete the data volume).
 npm ci
 npm start
 ```
+
+## License
+
+This project is released under the [GNU Affero General Public License v3.0](LICENSE) (AGPL-3.0-only).

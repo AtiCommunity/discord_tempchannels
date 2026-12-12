@@ -15,7 +15,7 @@
     "url": "git+https://github.com/AtiCommunity/discord_tempchannels.git"
   },
   "author": "Antoine ROBIN",
-  "license": "ISC",
+  "license": "AGPL-3.0-only",
   "bugs": {
     "url": "https://github.com/AtiCommunity/discord_tempchannels/issues"
   },
