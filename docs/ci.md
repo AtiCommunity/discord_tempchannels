@@ -1,17 +1,17 @@
 # Automatisations GitHub
 
-## Vérifications de chaque Pull Request vers `main` (`.github/workflows/ci.yml`)
+## Vérifications de chaque Pull Request vers `main`
 
-| Vérification | Contenu |
-|---|---|
-| `tests` | `npm run lint` (ESLint) puis `npm test` |
-| `megalinter` | MegaLinter, saveur javascript, configuré par `.mega-linter.yml` ; bloquant, sans correction automatique |
+Le dépôt ne contient aucune CI propre. Les vérifications viennent de `AtiCommunity/shared-workflows`, imposées par le ruleset de l'organisation :
 
-La CI n'appelle jamais Discord et n'utilise aucun secret (jeton automatique de GitHub seulement). Les rapports de MegaLinter sont gardés 7 jours en artefacts.
+- `gardien.yml` attend toutes les autres vérifications et échoue si l'une échoue ;
+- `commune.yml` détecte le projet (Node ici) et lance MegaLinter, `npm run lint`/`npm test`, gitleaks, zizmor, Trivy (Dockerfile), etc.
+
+Réglages propres au dépôt : `.mega-linter.yml` (fait foi pour MegaLinter) et la variable Actions `CI_COMMUNE` (`off` pour désactiver). Pour tout besoin manquant, l'ajouter dans `shared-workflows`.
 
 En local : `npm run lint`, `npm test`.
 
-## Versions et notes (`.github/workflows/release.yml`, release-please)
+## Versions et notes (`.github/workflows/release.yml`, appel du workflow réutilisable de `shared-workflows`)
 
 À chaque fusion dans `main`, release-please met à jour une Pull Request « release » : prochaine version, notes ajoutées à `CHANGELOG.md`, versions de `package.json` et de `config.json` (`Version`). **L'étiquette `vX.Y.Z` et la Release GitHub n'existent qu'une fois cette Pull Request fusionnée, par vous.**
 
@@ -27,8 +27,7 @@ Pour imposer une version : `Release-As: X.Y.Z` en dernière ligne de la descript
 ## Réglages à faire dans GitHub (par le propriétaire du dépôt)
 
 - Settings > Actions > General > « Allow GitHub Actions to create and approve pull requests » : nécessaire à release-please.
-- Règle de protection de `main` : exiger les vérifications `tests` et `megalinter`.
 
 ## Mettre à jour les actions
 
-Les actions sont épinglées par empreinte de commit, avec la version en commentaire (zizmor l'exige). Pour en changer : `git ls-remote https://github.com/<dépôt>.git refs/tags/<version>`, puis remplacer l'empreinte et le commentaire.
+Ce dépôt n'épingle plus d'actions tierces : le fichier d'appel référence `shared-workflows` par empreinte de commit (`git ls-remote https://github.com/AtiCommunity/shared-workflows.git refs/heads/main`). Les actions tierces sont épinglées dans `shared-workflows`.
