@@ -13,6 +13,8 @@ DISABLE_LINTERS:
   - COPYPASTE_JSCPD
   # Le texte du dépôt est en français : cspell (anglais) n'y trouve que du bruit.
   - SPELL_CSPELL
+  # Le dépôt est privé : lychee reçoit 404 sur les liens vers ses propres pages.
+  - SPELL_LYCHEE
 
 # zizmor lit les dépôts cités par `uses:` avec le jeton de la CI.
 ACTION_ZIZMOR_UNSECURED_ENV_VARIABLES:
