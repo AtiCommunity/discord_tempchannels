@@ -1,6 +1,6 @@
 {
   "name": "tempchannels",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Discord application that provide channels management service.",
   "main": "main.js",
   "type": "commonjs",

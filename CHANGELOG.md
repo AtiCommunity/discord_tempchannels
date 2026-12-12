@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.1](https://github.com/AtiCommunity/discord_tempchannels/compare/v1.0.0...v1.0.1) (2026-12-12)
+
+
+### Documentation
+
+* **licence:** ajouter la licence AGPL v3 ([#16](https://github.com/AtiCommunity/discord_tempchannels/issues/16)) ([34e88c7](https://github.com/AtiCommunity/discord_tempchannels/commit/34e88c769e4ebdf56149d5f343fad65971c20c69))
+
 ## 1.0.0 (2026-12-04)
 
 
