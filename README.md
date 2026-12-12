@@ -19,9 +19,9 @@ Created by [Atineon](https://github.com/Atineon). Free and open source software:
 
 Copy `.env.example` to `.env` and fill in the values:
 
-| Variable    | Description                                  |
-| ----------- | -------------------------------------------- |
-| `TOKEN`     | Discord bot token                            |
+| Variable    | Description                                   |
+| ----------- | --------------------------------------------- |
+| `TOKEN`     | Discord bot token                             |
 | `CLIENT_ID` | Discord application ID (to register commands) |
 
 ## Run with Docker
